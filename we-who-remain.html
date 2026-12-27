@@ -32,9 +32,21 @@
       grid-template-columns: 1fr 1fr;
       align-items: start;
     }
+    /* Tall poster — cap it to the viewport and centre it in a white
+       frame so it doesn't run off the bottom of the screen. */
+    .hero-poster {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      background: #fff;
+    }
     .hero-poster img {
-      width: 100%;
+      width: auto;
       height: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 120px);
+      object-fit: contain;
       display: block;
     }
 
@@ -122,9 +134,11 @@
       .hero {
         grid-template-columns: 1fr;
       }
+      .hero-poster { padding: 24px; }
       .hero-poster img {
-        width: 100%;
-        height: auto;
+        width: auto;
+        max-width: 100%;
+        max-height: none;
       }
       .hero-text {
         padding: 36px 24px 48px;

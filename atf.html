@@ -26,10 +26,19 @@
     .back-link:hover { color: #111; }
     .back-link::before { content: '← '; }
 
+    /* Tall poster — cap it to the viewport and centre it rather than
+       letting it run past the bottom of the screen. */
     .hero-image {
-      width: 100%;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 120px);
+      object-fit: contain;
       display: block;
-      margin-bottom: 48px;
+      margin: 0 auto 48px;
+    }
+    @media (max-width: 860px) {
+      .hero-image { max-height: none; width: 100%; }
     }
 
     .project-header { margin-bottom: 40px; }
