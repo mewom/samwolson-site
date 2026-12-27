@@ -37,11 +37,20 @@
       top: 0;
       height: 100vh;
       overflow: hidden;
+      /* The poster is a tall vertical; cover used to crop its top and
+         bottom. Centre it whole inside a white frame instead. */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      background: #fff;
     }
     .hero-poster img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
       display: block;
     }
     .hero-text {
@@ -233,7 +242,7 @@
 
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; }
-      .hero-poster { position: relative; height: 70vw; }
+      .hero-poster { position: relative; height: auto; padding: 24px; }
       .hero-text { padding: 48px 24px; }
       .photo-grid { grid-template-columns: repeat(2, 1fr); }
       .content-section { padding: 48px 24px; }

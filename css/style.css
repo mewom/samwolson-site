@@ -256,8 +256,11 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .photo-strip {
   display: flex;
   flex-direction: row;
-  height: calc(100vh - 260px);
-  min-height: 400px;
+  /* Desktop only — the max-width:768px block below switches this to a
+     vertical stack with auto height. The offset leaves room for the
+     sticky chrome without wasting vertical space on the photos. */
+  height: calc(100vh - 140px);
+  min-height: 460px;
   overflow-x: auto;
   overflow-y: hidden;
   gap: 3px;
