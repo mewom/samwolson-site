@@ -14,3 +14,10 @@
 
 # Original uncompressed images (local backup only)
 images_originals/
+
+# Dev-only / source assets — not served
+*.ply
+/Peonies_1_edit.splat
+Squarespace-Wordpress-Export-*.xml
+build_site.py
+download_images.py
