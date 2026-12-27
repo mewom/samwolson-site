@@ -11,21 +11,6 @@
   <style>
     body { background: #fff; color: #111; }
 
-    .back-link {
-      display: block;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #888;
-      text-decoration: none;
-      padding: 28px 48px;
-      transition: color 0.2s;
-      border-bottom: 1px solid #e8e8e8;
-    }
-    .back-link:hover { color: #111; }
-    .back-link::before { content: '← '; }
-
     /* ── Hero ── */
     .hero-image {
       width: 100%;
@@ -125,7 +110,6 @@
 
     @media (max-width: 700px) {
       .project-page { padding: 48px 24px 80px; }
-      .back-link { padding: 20px 24px; }
       .image-row { grid-template-columns: 1fr; }
     }
   </style>
@@ -145,7 +129,7 @@
 </head>
 <body>
 
-  <a href="index.html" class="back-link">Visual Storytelling</a>
+  <a href="index.html" class="project-back">Visual Storytelling</a>
 
   <img src="images/volum/box.jpg" alt="The VOLUM box" class="hero-image" width="2400" height="1800" />
 
@@ -174,7 +158,7 @@
   </main>
 
   <div class="bottom-nav">
-    <a href="index.html" class="back-link">
+    <a href="index.html" class="project-back">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Visual Storytelling
     </a>
