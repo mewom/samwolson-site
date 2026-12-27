@@ -285,7 +285,12 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   width: auto;
   max-width: none;
   display: block;
-  object-fit: unset;
+  /* flex default would stretch this to the item's width; the item can be
+     wider than the photo when a caption is long. Keep the photo at its
+     own aspect ratio, and let object-fit letterbox rather than distort
+     if anything ever constrains it in both directions. */
+  align-self: flex-start;
+  object-fit: contain;
   transition: filter 0.3s ease;
   filter: brightness(0.93);
 }
@@ -310,6 +315,10 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
   line-height: 1.55;
   padding: 10px 12px 0;
   overflow: hidden;
+  /* width:0 keeps a long caption from widening the strip item (and so
+     stretching the photo); min-width restores it to the item's width. */
+  width: 0;
+  min-width: 100%;
 }
 
 /* When captions present, image fills strip minus caption height — never shrinks */
